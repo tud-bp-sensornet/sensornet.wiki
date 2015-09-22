@@ -7,3 +7,7 @@ Small sensors often don't have the required ressources to know an entire sensor 
 This repository contains an implementation of a local routing protocol and a k-hop neighbourhood discovery for TMote-Sky-Sensors using the Contiki OS.
 The k-hop neighbourhood discovery broadcasts for each sensor periodically its currently known information network as far as (k-1)-hops.
 The implemented local routing protocol is simple and sends the information to the direct neighbour, which is calculated based on the euklidian distance between the local x,y position of the sensors. The local position has to be written manually into an array before compiling the firmware currently, as the TMote-Sky-Sensors can't determind their position themselves (no GPS or similar).
+
+##Try it out!
+Please visit our [Quickstart Guide](https://github.com/tud-bp-sensornet/sensornet/wiki/Quickstart-Guide) to explore the project yourself!
+For further information try reading the other pages of the wiki, which should give you an overview the important files of this project.
