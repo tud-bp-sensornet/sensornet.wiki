@@ -1,0 +1,3 @@
+#Pbroadcast.c
+
+This a modified version of the contiki bulk broadcast. Contiki has an implementation of a bulk broadcast that waits for an acknowledgement that every packet was received and sends the packet repeatedly until the acknowledge oacket was received. This however takes a lot of ressources and occupies the sensor for a long time, which is why we only send each packet once and don't care if it is received correctly. We can be lenient, because serialize() handles creating packets that are independent of each other. If a packet gets dropped we just don't have the information until the next cycle and maybe we get it then. To make sure that received packets were received correctly we include a hash.
