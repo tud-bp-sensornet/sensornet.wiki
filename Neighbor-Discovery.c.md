@@ -1,0 +1,4 @@
+#Neighbor-Discovery.c
+
+This file contains a contiki process which handles the k-hop neighbourhood discovery by calling between DISCOVERY_INTERVAL_MIN and DISCOVERY_INTERVAL_MAX long periods [purge()](https://github.com/tud-bp-sensornet/sensornet/wiki/Graph-Operations.c) to get rid of deprecated information inside the Information-Pool and then seralize() to broadcast the sensors k-hop local view to all neighbours. This is done by opening a broadcasting channel on channel 129 and it handles receiving packets on this channel by calling deserialize() for the received packets.
+At the beginning of the Process init_graph() is called to initialize the Information-Pool.
