@@ -9,7 +9,7 @@ This guide will help you set up the project.
 `git clone --recursive https://github.com/tud-bp-sensornet/sensornet.git`
 
 ###Build the Code
-To build the code, first switch into the sensornet/src folder and edit the Makefile and input the require constants, for example:  
+To build the code, first switch into the sensornet/src folder and edit [the Makefile](https://github.com/tud-bp-sensornet/sensornet/wiki/The-Makefile) and input the require constants, for example:  
 `K = 2`  
 `MAX_NODES = 20`  
 `MAX_EDGES = 100`  
