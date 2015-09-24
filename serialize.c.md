@@ -1,6 +1,11 @@
 #Serialize.c
 
-This file handles creating packets for the neighbour discovery by gathering the current (k-1)-hop local view in the Information-Pool and assembling the information inside independent packets. This is done by getting the [hop-array](https://github.com/tud-bp-sensornet/sensornet/wiki/Graph-Operations.c) and then sending a packet for each node containing the node and all of its outgoing edges with their destination node in the layout:  
+This file handles creating packets for the neighbour discovery by gathering the current (k-1)-hop local view in the Information-Pool and assembling the information inside independent packets. 
+
+###Preparing Data to be sent
+This is done by getting the [hop-array](https://github.com/tud-bp-sensornet/sensornet/wiki/Graph-Operations.c) and then sending a packet for each node containing the node and all of its outgoing edges with their destination node in the layout:  
 `[(src node)(edge src, dst_1)(dst_1 node)(edge src, dst_2)(dst_2 node)...(edge src, dst_n)(dst_n node)]`  
 If the node has so many outgoing edges that not everything fits into the packet, only a part of the edges are included into the packet, the rest will be sent by creating more packets in the same way. It is important to note, that this method only works if at least 2 nodes and an edge fit into the packet, so make sure to watch out for this if you increase the size of the [edge or node structure](https://github.com/tud-bp-sensornet/sensornet/wiki/Graph.c).  
+
+###Handling received Data
 Furthermore this file also contains the function _void deserialize(const rimeaddr_t *sender, const void *packet, size_t length)_ to update the Information-Pool with the received information. The function saves the nodes inside the packet first, because edges can only be added if both nodes of the edge are already saved in the Information-Pool. Furthermore a new edge will be creating from the sender node towards the receiver node with the time-to-live set to [the maximum TTL](https://github.com/tud-bp-sensornet/sensornet/wiki/The-Makefile). If any of the edges or nodes are already saved in the Information-Pool, the old information will be overwritten. However, if the remaining TTL of the received edge is lower than the remaining TTL of the already saved edge, there will be no update, because the already known information is newer (the higher the TTL, the closer the information is to the moment when the new information was created by deserialize).
