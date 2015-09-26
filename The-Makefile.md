@@ -1,5 +1,6 @@
 #The Makefile
-It is possible to adjust the constants used in the firmware by changing them in the Makefile. Furthermore it is possible to activate the Debug information for the different files. While creating a new Makefile, be sure to include all needed sourcefiles and adjust the paths if needed.
+It is possible to adjust the constants used in the firmware by changing them in the Makefile. Furthermore it is possible to activate the Debug information for the different files. While creating a new Makefile, be sure to include all needed sourcefiles and adjust the paths if needed.  
+Makefiles should include the _Makefile.include_, which can be found in the src folder, because it defines default parameters for all constants, which means the Makefile only has to include the specific values that want to be changed.
 
 ###The constants
 * **K**: The maximum amount of hops for the k-hop algorithm. 
