@@ -8,7 +8,7 @@ This guide will help you set up the project.
 4. Clone the sensornet repository recursively:  
 `git clone --recursive https://github.com/tud-bp-sensornet/sensornet.git`
 
-**Note: Commit https://github.com/tud-bp-sensornet/sensornet/commit/e3ec7edb4c8d874637fbcd882a6a2fb9197746ac is a working Contiki 2.7 version. Please make sure that the lib folder contains the correct Contiki 2.7 version.**
+**Note: Commit [e3ec7edb4c](https://github.com/tud-bp-sensornet/sensornet/commit/e3ec7edb4c8d874637fbcd882a6a2fb9197746ac) is a working Contiki 2.7 version. Please make sure that the lib folder contains the correct Contiki 2.7 version.**
 ###Build the Code
 To build the code, first switch into the sensornet/src folder and edit [the Makefile](https://github.com/tud-bp-sensornet/sensornet/wiki/The-Makefile) and input the require constants, for example:  
 `K = 2`  
