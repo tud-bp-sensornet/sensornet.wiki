@@ -2,12 +2,13 @@
 This guide will help you set up the project.
 
 ##Prepare your Workstation
-1. Install Instant Contiki (Version 2.7): http://www.contiki-os.org/start.html
+1. Install Instant Contiki (Version 3.0): http://www.contiki-os.org/start.html
 2. Set up Git inside the VM: https://help.github.com/articles/set-up-git/
 3. Open the console and switch into the folder in which you want to create the repository
 4. Clone the sensornet repository recursively:  
 `git clone --recursive https://github.com/tud-bp-sensornet/sensornet.git`
 
+**Note: Commit https://github.com/tud-bp-sensornet/sensornet/commit/e3ec7edb4c8d874637fbcd882a6a2fb9197746ac is a working Contiki 2.7 version. Please make sure that the lib folder contains the correct Contiki 2.7 version.**
 ###Build the Code
 To build the code, first switch into the sensornet/src folder and edit [the Makefile](https://github.com/tud-bp-sensornet/sensornet/wiki/The-Makefile) and input the require constants, for example:  
 `K = 2`  
